@@ -1,0 +1,577 @@
+# What can be decided for sounds. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "sound"
+shape = "fields"
+about = "Everything heard that is not a speaking voice: music (including sung or wordless vocal layers), beds, stingers, signature sounds, effects, ambience and the room acoustics around voices."
+
+[[group]]
+id = "essence"
+about = "The core of the sound: enough on its own for a usable entry and for comparing, combining or mixing entries."
+
+[[group]]
+id = "sound"
+about = "Role, musical genre, instruments or sources, acoustic/electronic origin, production era and tonal colour."
+
+[[group]]
+id = "shape"
+about = "How the clip enters and finishes in time, its pitch trajectory and its spectral density."
+
+[[group]]
+id = "music"
+about = "Pulse, meter, groove, key and vocal texture for musical entries. Omit for unpitched effects and ambience."
+
+[[group]]
+id = "acoustics"
+about = "Room environment, stereo spread and perceived distance (including the room around speaking voices in cdsv)."
+
+[[group]]
+id = "level"
+about = "Target loudness and dynamic contrast."
+
+# --- essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few mood and character adjectives that fit the sound best, strongest first (for example warm, unhurried, tactile)."
+type = "list"
+identity = true
+check = "person"
+source = ["musiccaps", "musicgen", "sound-branding", "lyria-guide", "elevenlabs-music"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one thing by which a listener recognises this sound among a hundred (a timbral bite, an interval hook, a surface grain or a room mark)."
+type = "text"
+identity = true
+check = "person"
+source = ["sound-branding", "timbre-wiki", "timbre-recognition"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "What the sound must never be or do (for example corporate ukulele, bright plastic clicks, sudden vocals)."
+type = "list"
+identity = true
+check = "model"
+
+# --- sound ---
+
+[[field]]
+id = "kind"
+group = "sound"
+about = "Role and form of the sound (music, bed, stinger, logo, effect, ui, ambience; open to roles such as stem or room-profile). Use release = \"loop\" for loops, and put specific SFX shapes such as whoosh or braam in sources and words.md."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["ucs", "audioset", "schema-music", "sound-branding", "elevenlabs-sfx", "stable-audio-3"]
+values = [
+  { id = "music", about = "a standalone musical piece or song" },
+  { id = "bed", about = "background music shaped to sit under speech or picture" },
+  { id = "stinger", about = "a short musical cue for an opening, ending or transition" },
+  { id = "logo", about = "a signature sound (audio mnemonic) that identifies a brand or product" },
+  { id = "effect", about = "a discrete sound effect, one-shot or physical foley sound" },
+  { id = "ui", about = "an interface feedback sound such as a tap, confirmation or alert" },
+  { id = "ambience", about = "a continuous room tone, drone, environment or textural background" },
+]
+
+[[field]]
+id = "genre"
+group = "sound"
+about = "Musical genre or style tags, primary first (for example indie-folk, synth-pop, ambient); omit for non-musical effects and pure ambience."
+type = "list"
+identity = true
+check = "model"
+source = ["lyria-guide", "elevenlabs-music", "stable-audio-3", "mtg-jamendo", "song-describer"]
+
+[[field]]
+id = "sources"
+group = "sound"
+about = "Instruments, physical objects or synth voices that produce the sound (carried in short clips by spectral shape and transient bite)."
+type = "list"
+identity = true
+check = "model"
+source = ["audioset", "musiccaps", "timbre-wiki", "timbre-recognition", "mtg-jamendo", "lyria-guide"]
+
+[[field]]
+id = "origin"
+group = "sound"
+about = "Whether the sound comes from physical acoustic sources, electronic synthesis or a blend of both."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["acoustic-music"]
+values = [
+  { id = "acoustic", about = "real instruments, physical materials or recorded rooms" },
+  { id = "electronic", about = "synthesized or digitally generated sound" },
+  { id = "hybrid", about = "acoustic sources layered or shaped with synthesis" },
+]
+
+[[field]]
+id = "era"
+group = "sound"
+about = "Production era or recording aesthetic (for example modern, 1980s synth, 1970s analog tape, lo-fi vinyl)."
+type = "text"
+identity = true
+check = "model"
+source = ["lyria-guide", "elevenlabs-music", "stable-audio-3"]
+
+[[field]]
+id = "timbre"
+group = "sound"
+about = "Spectral tone colour and note transient character that distinguish two sounds at equal pitch, loudness and duration (distinct from clip entry, which is attack)."
+type = "choices"
+open = true
+identity = true
+check = "model"
+source = ["audiocommons", "timbre-wiki", "timbre-recognition"]
+values = [
+  { id = "warm", about = "full low-mid body with a gentle upper end" },
+  { id = "bright", about = "prominent upper frequencies and airy presence" },
+  { id = "dark", about = "rolled-off highs and muted top end" },
+  { id = "soft", about = "damped upper harmonics and gentle note transient" },
+  { id = "hard", about = "stiff, percussive note transient and crisp harmonic edge" },
+  { id = "smooth", about = "even harmonic texture without grit" },
+  { id = "rough", about = "gritty, noisy or modulated texture" },
+  { id = "deep", about = "strong low-frequency weight and resonance" },
+]
+
+# --- shape ---
+
+[[field]]
+id = "duration"
+group = "shape"
+about = "Intended length from start to finish; give a narrow range or equal bounds when exact."
+type = "range"
+unit = "seconds"
+min = 0.001
+identity = false
+check = "code"
+source = ["schema-audio", "musicgen", "audiogen", "elevenlabs-sfx", "song-describer"]
+
+[[field]]
+id = "attack"
+group = "shape"
+about = "How the clip or phrase enters in time from silence to presence (distinct from per-note transient character, which belongs to timbre and sources)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["envelope"]
+values = [
+  { id = "immediate", about = "starts at once on the first beat or frame without a fade-in" },
+  { id = "gentle", about = "eased, unhurried entry into the phrase" },
+  { id = "swell", about = "rises gradually from silence to full presence" },
+]
+
+[[field]]
+id = "release"
+group = "shape"
+about = "How the sound finishes (release tail, cutoff or seamless loop)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["envelope", "elevenlabs-sfx"]
+values = [
+  { id = "clean-stop", about = "stops cleanly on a final note or cutoff without a lingering tail" },
+  { id = "ring-out", about = "decays naturally until resonance fades to silence" },
+  { id = "fade-out", about = "tapers down smoothly in level" },
+  { id = "loop", about = "ends seamlessly to repeat without a click or jump" },
+]
+
+[[field]]
+id = "contour"
+group = "shape"
+about = "Overall pitch trajectory of a cue, stinger, logo or UI sound (melodic tunes belong in key and words.md; loudness shape belongs in attack, release and dynamics)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["melodic-motion"]
+values = [
+  { id = "steady", about = "holds on a roughly level pitch" },
+  { id = "rising", about = "moves upward in pitch" },
+  { id = "falling", about = "drops downward in pitch" },
+  { id = "arch", about = "undulates or rises to a peak and settles back down" },
+]
+
+[[field]]
+id = "density"
+group = "shape"
+about = "How busy the arrangement is in time and frequency; sparse beds leave critical bands open to avoid masking voices."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["auditory-masking"]
+values = [
+  { id = "sparse", about = "few simultaneous elements and generous air, leaving room for speech" },
+  { id = "moderate", about = "balanced layers with clear foreground and light support" },
+  { id = "dense", about = "many active layers or a full, continuous wall of sound" },
+]
+
+[[field]]
+id = "register"
+group = "shape"
+about = "Audible frequency bands where the sound mainly sits."
+type = "choices"
+open = false
+identity = false
+check = "code"
+source = ["sub-bass-wiki", "audio-frequency", "auditory-masking"]
+values = [
+  { id = "sub", about = "sub-bass weight (~20–70 Hz)" },
+  { id = "low", about = "bass fundamentals and low warmth (~70–500 Hz)" },
+  { id = "mid", about = "midrange body and human speech intelligibility (~500–2,000 Hz)" },
+  { id = "high", about = "presence, brilliance, chimes and air (~2,000–20,000 Hz)" },
+]
+
+# --- music ---
+
+[[field]]
+id = "tempo"
+group = "music"
+about = "Speed of the pulse in beats (quarter notes) per minute."
+type = "number"
+unit = "bpm"
+min = 1
+identity = false
+check = "code"
+source = ["musicxml-sound", "musiccaps", "musicbench", "lyria-guide", "elevenlabs-music", "stable-audio-3"]
+
+[[field]]
+id = "meter"
+group = "music"
+about = "Time signature (for example \"4/4\", \"3/4\", \"6/8\", or \"free\" when unmetered)."
+type = "text"
+identity = false
+check = "model"
+source = ["musicxml-time", "musicbench"]
+
+[[field]]
+id = "groove"
+group = "music"
+about = "Rhythmic feel and micro-timing alignment that separates two performances with identical tempo, meter and notes; unpulsed stands alone."
+type = "choices"
+open = true
+identity = true
+check = "person"
+source = ["musicxml-swing", "groove-wiki", "musiccaps"]
+values = [
+  { id = "straight", about = "even subdivisions without swing" },
+  { id = "swung", about = "lilting long-short subdivision feel" },
+  { id = "syncopated", about = "off-beat accents and rhythmic push" },
+  { id = "driving", about = "steady forward propulsion on the beat" },
+  { id = "unpulsed", about = "floating or rubato without a strict beat grid" },
+]
+
+[[field]]
+id = "key"
+group = "music"
+about = "Tonal centre and mode or scale (for example \"D major\", \"C minor\", \"D dorian\", or \"atonal\")."
+type = "text"
+identity = false
+check = "code"
+source = ["schema-music", "musicxml-key", "musicbench", "lyria-guide", "elevenlabs-music"]
+
+[[field]]
+id = "vocals"
+group = "music"
+about = "Presence of singing or wordless vocal texture inside a musical piece (none stands alone); put singer range and delivery (for example female alto, whispered) in sources and words.md, while speaking voices belong to cdsv and lyrics to cdst."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["musiccaps", "audioset", "lyria-guide", "elevenlabs-music"]
+values = [
+  { id = "none", about = "purely instrumental, no voices" },
+  { id = "wordless", about = "humming, oohs or vocal pads used purely as an instrument" },
+  { id = "lead", about = "sung lead vocal carrying lyrics" },
+  { id = "choir", about = "layered ensemble or backing vocals" },
+]
+
+# --- acoustics ---
+
+[[field]]
+id = "space"
+group = "acoustics"
+about = "Acoustic environment and reverberation tail around the sound (including room reflections around speaking voices)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["audiocommons", "webaudio", "audioset", "elevenlabs-music", "stable-audio-3"]
+values = [
+  { id = "dry", about = "deadened with almost no room reflection" },
+  { id = "intimate", about = "small room or studio warmth with short reflections" },
+  { id = "hall", about = "medium to large natural room decay" },
+  { id = "vast", about = "long ambient or cavernous tail" },
+  { id = "outdoor", about = "open air with natural dispersion and no enclosing room reflections" },
+]
+
+[[field]]
+id = "stereo-width"
+group = "acoustics"
+about = "Stereo spread across the left-right image."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["webaudio", "musicgen"]
+values = [
+  { id = "mono", about = "single centred point source" },
+  { id = "focused", about = "narrow stereo image anchored near the centre" },
+  { id = "wide", about = "broad stereo spread across left and right" },
+]
+
+[[field]]
+id = "distance"
+group = "acoustics"
+about = "Perceived closeness of the sound source to the listener (including mic distance on speaking voices)."
+type = "choice"
+open = false
+identity = false
+check = "person"
+source = ["webaudio", "elevenlabs-music"]
+values = [
+  { id = "close", about = "immediate, right at the listener's ear" },
+  { id = "mid", about = "natural foreground distance in a room" },
+  { id = "far", about = "recessed into the background" },
+]
+
+# --- level ---
+
+[[field]]
+id = "loudness"
+group = "level"
+about = "Target integrated programme loudness in LUFS under ITU-R BS.1770 / EBU R 128; requires at least 0.4 s for 400 ms gating blocks (omit for shorter UI or effect transients)."
+type = "number"
+unit = "LUFS"
+identity = false
+check = "code"
+source = ["ebu-r128", "ebu-tech3341", "itu-bs1770", "musicgen"]
+
+[[field]]
+id = "dynamics"
+group = "level"
+about = "Loudness contrast between quiet passages and peaks for multi-second or musical pieces (omit for single-transient hits); EBU R 128 Loudness Range applies to programmes >= 1 minute."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["ebu-r128", "ebu-tech3342", "musicxml-sound", "webaudio"]
+values = [
+  { id = "flat", about = "heavily levelled with almost constant loudness" },
+  { id = "controlled", about = "moderate contrast, steady enough to sit under speech or in noisy rooms" },
+  { id = "wide", about = "natural, unforced contrast between soft detail and full peaks" },
+]
+
+# --- sources ---
+
+[[source]]
+id = "ebu-r128"
+title = "EBU R 128: Loudness normalisation and permitted maximum level of audio signals"
+url = "https://tech.ebu.ch/docs/r/r128.pdf"
+about = "programme loudness (-23 LUFS), true-peak ceiling (-1 dBTP) and LRA >= 1 min footnote"
+
+[[source]]
+id = "ebu-tech3341"
+title = "EBU Tech 3341: Loudness Metering ('EBU Mode')"
+url = "https://tech.ebu.ch/docs/tech/tech3341.pdf"
+about = "400 ms gating blocks (75% overlap) for integrated loudness"
+
+[[source]]
+id = "ebu-tech3342"
+title = "EBU Tech 3342: Loudness Range (LRA)"
+url = "https://tech.ebu.ch/docs/tech/tech3342.pdf"
+about = "Loudness Range in LU, 3 s window, -70 LUFS absolute gate and short-programme caveat"
+
+[[source]]
+id = "itu-bs1770"
+title = "ITU-R BS.1770: Algorithms to measure audio programme loudness and true-peak audio level"
+url = "https://www.itu.int/rec/R-REC-BS.1770/en"
+about = "standard for programme loudness and true-peak audio level measurement"
+
+[[source]]
+id = "ucs"
+title = "Universal Category System"
+url = "https://universalcategorysystem.com/"
+about = "sound effects library categorization framework"
+
+[[source]]
+id = "audioset"
+title = "Google AudioSet Ontology"
+url = "https://research.google.com/audioset/ontology/index.html"
+about = "sound classes: human, animal, things, impacts, music (instruments, genre, mood, role), natural sounds and acoustic environment"
+
+[[source]]
+id = "audiocommons"
+title = "AudioCommons Timbral Models"
+url = "https://raw.githubusercontent.com/AudioCommons/timbral_models/master/README.md"
+about = "eight perceptual attributes: hardness, depth, brightness, roughness, warmth, sharpness, booming and reverberation"
+
+[[source]]
+id = "timbre-wiki"
+title = "Timbre — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Timbre"
+about = "spectral envelope, harmonics and attack envelope distinguishing equal-pitch, equal-loudness sounds"
+
+[[source]]
+id = "timbre-recognition"
+title = "Modeling Timbre Similarity of Short Music Clips (Siedenburg & Müllensiefen, 2017)"
+url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5405345/"
+about = "listeners extract identity and genre from 400–800 ms clips via coarse spectral shape and spectrotemporal variability"
+
+[[source]]
+id = "sound-branding"
+title = "Sound branding — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Sound_branding"
+about = "sound logos, audio mnemonics, melodic recall and sonic brand differentiation"
+
+[[source]]
+id = "schema-music"
+title = "Schema.org MusicComposition"
+url = "https://schema.org/MusicComposition"
+about = "composition form (musicCompositionForm) and musical key (musicalKey)"
+
+[[source]]
+id = "schema-audio"
+title = "Schema.org AudioObject"
+url = "https://schema.org/AudioObject"
+about = "audio item duration"
+
+[[source]]
+id = "musicxml-sound"
+title = "W3C MusicXML 4.0: <sound> element"
+url = "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/sound/"
+about = "tempo (quarter notes per minute) and dynamics attributes"
+
+[[source]]
+id = "musicxml-time"
+title = "W3C MusicXML 4.0: <time> element"
+url = "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/time/"
+about = "time signatures (<beats>, <beat-type>, <senza-misura>)"
+
+[[source]]
+id = "musicxml-key"
+title = "W3C MusicXML 4.0: <key> element"
+url = "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/key/"
+about = "musical key signature"
+
+[[source]]
+id = "musicxml-swing"
+title = "W3C MusicXML 4.0: <swing> element"
+url = "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/swing/"
+about = "straight vs swing playback ratio"
+
+[[source]]
+id = "webaudio"
+title = "W3C Web Audio API 1.1"
+url = "https://www.w3.org/TR/webaudio-1.1/"
+about = "dynamics compression, convolution reverb space, stereo panning and PannerNode distance attenuation"
+
+[[source]]
+id = "envelope"
+title = "Envelope (music) — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Envelope_(music)"
+about = "ADSR envelope stages: attack (onset), decay, sustain and release"
+
+[[source]]
+id = "sub-bass-wiki"
+title = "Sub-bass — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Sub-bass"
+about = "sub-bass register (~20–70 Hz)"
+
+[[source]]
+id = "audio-frequency"
+title = "Audio frequency — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Audio_frequency"
+about = "audible spectrum and perceptual bands (32–512 bass, 512–2,048 speech intelligibility, 2,048–16,384 presence and brilliance)"
+
+[[source]]
+id = "auditory-masking"
+title = "Auditory masking — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Auditory_masking"
+about = "simultaneous frequency masking across critical bands when sounds overlap"
+
+[[source]]
+id = "melodic-motion"
+title = "Melodic motion — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Melodic_motion"
+about = "ascending, descending, undulating and level pitch contour"
+
+[[source]]
+id = "groove-wiki"
+title = "Groove (music) — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Groove_(music)"
+about = "propulsive rhythmic feel, swing and micro-timing alignment beyond strict tempo and meter"
+
+[[source]]
+id = "acoustic-music"
+title = "Acoustic music — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Acoustic_music"
+about = "distinction between acoustic sound production and electric or electronic sound"
+
+[[source]]
+id = "musiccaps"
+title = "Google MusicCaps"
+url = "https://huggingface.co/datasets/google/MusicCaps"
+about = "10-second music captions: instruments, mood, tempo, groove and vocal presence"
+
+[[source]]
+id = "mtg-jamendo"
+title = "MTG-Jamendo Dataset"
+url = "https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/master/README.md"
+about = "open auto-tagging taxonomy for music: genre, instrument and mood/theme"
+
+[[source]]
+id = "song-describer"
+title = "Song Describer Dataset Data Card"
+url = "https://raw.githubusercontent.com/mulab-mir/song-describer-dataset/main/docs/datacard.md"
+about = "evaluation caption schema paired with genre, instrument, mood/theme and duration"
+
+[[source]]
+id = "musicbench"
+title = "MusicBench Dataset"
+url = "https://huggingface.co/datasets/amaai-lab/MusicBench"
+about = "structured music captions paired with bpm, musical key and beat/meter counts"
+
+[[source]]
+id = "lyria-guide"
+title = "Google AI Studio: Lyria Prompt Guide"
+url = "https://aistudio.google.com/docs/lyria-prompt-guide.md"
+about = "prompting genre, era, instrumentation, mood, tempo, key, vocal delivery and arrangement progression"
+
+[[source]]
+id = "elevenlabs-music"
+title = "ElevenLabs Music: Best Practices"
+url = "https://elevenlabs.io/docs/overview/capabilities/music/best-practices.md"
+about = "five core music levers (genre, mood, instrumentation, tempo, production era) and room/mix vocabulary"
+
+[[source]]
+id = "elevenlabs-sfx"
+title = "ElevenLabs Sound Effects"
+url = "https://elevenlabs.io/docs/overview/capabilities/sound-effects.md"
+about = "sound-effect prompting by physical action/setting, one-shots, loops, drones, whooshes and braams"
+
+[[source]]
+id = "stable-audio-3"
+title = "Stability AI: Stable Audio 3 Prompt Guide"
+url = "https://raw.githubusercontent.com/Stability-AI/stable-audio-3/main/docs/guides/prompting.md"
+about = "music vs SFX prompting (source, action, recording room), genre/era, BPM and TrackType/VocalType framing"
+
+[[source]]
+id = "musicgen"
+title = "Meta AudioCraft: MusicGen"
+url = "https://raw.githubusercontent.com/facebookresearch/audiocraft/main/docs/MUSICGEN.md"
+about = "text-to-music conditioning: duration, mood/style text, stereo output, melody chroma and LUFS loudness normalization"
+
+[[source]]
+id = "audiogen"
+title = "Meta AudioCraft: AudioGen"
+url = "https://raw.githubusercontent.com/facebookresearch/audiocraft/main/docs/AUDIOGEN.md"
+about = "text-to-sound generation conditioning and duration"

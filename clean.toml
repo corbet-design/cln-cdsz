@@ -1,0 +1,4 @@
+# What this clean repository allows and what stays empty here.
+folders = [".", ".ci", "LICENSES"]
+types = ["json", "md", "py", "toml", "txt"]
+works = ["entries", "shared"]
