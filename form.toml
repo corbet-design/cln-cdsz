@@ -14,11 +14,11 @@ about = "Role, musical genre, instruments or sources, acoustic/electronic origin
 
 [[group]]
 id = "shape"
-about = "How the clip enters and finishes in time, its pitch trajectory and its spectral density."
+about = "How the clip enters and finishes in time, its pitch trajectory, repeat variation and spectral density."
 
 [[group]]
 id = "music"
-about = "Pulse, meter, groove, key and vocal texture for musical entries. Omit for unpitched effects and ambience."
+about = "Pulse, meter, groove, key, vocal texture and section arc for musical entries. Omit for unpitched effects and ambience."
 
 [[group]]
 id = "acoustics"
@@ -51,7 +51,7 @@ source = ["sound-branding", "timbre-wiki", "timbre-recognition"]
 [[field]]
 id = "never"
 group = "essence"
-about = "What the sound must never be or do (for example corporate ukulele, bright plastic clicks, sudden vocals)."
+about = "What the sound must never be or do (for example corporate ukulele, bright plastic clicks, sudden vocals, stand-in effects)."
 type = "list"
 identity = true
 check = "model"
@@ -72,8 +72,8 @@ values = [
   { id = "bed", about = "background music shaped to sit under speech or picture" },
   { id = "stinger", about = "a short musical cue for an opening, ending or transition" },
   { id = "logo", about = "a signature sound (audio mnemonic) that identifies a brand or product" },
-  { id = "effect", about = "a discrete sound effect, one-shot or physical foley sound" },
-  { id = "ui", about = "an interface feedback sound such as a tap, confirmation or alert" },
+  { id = "effect", about = "a discrete sound effect, physical foley or picture-coupled action sound" },
+  { id = "ui", about = "an interface feedback sound such as a tap, confirmation, alert or focus cue" },
   { id = "ambience", about = "a continuous room tone, drone, environment or textural background" },
 ]
 
@@ -89,7 +89,7 @@ source = ["lyria-guide", "elevenlabs-music", "stable-audio-3", "mtg-jamendo", "s
 [[field]]
 id = "sources"
 group = "sound"
-about = "Instruments, physical objects or synth voices that produce the sound (carried in short clips by spectral shape and transient bite)."
+about = "Instruments, real physical objects (with material and scale) or synth voices that produce the sound (carried in short clips by spectral shape and transient bite)."
 type = "list"
 identity = true
 check = "model"
@@ -177,10 +177,10 @@ identity = false
 check = "model"
 source = ["envelope", "elevenlabs-sfx"]
 values = [
-  { id = "clean-stop", about = "stops cleanly on a final note or cutoff without a lingering tail" },
+  { id = "clean-stop", about = "stops cleanly on a final note or cutoff without a lingering tail or fade-out" },
   { id = "ring-out", about = "decays naturally until resonance fades to silence" },
   { id = "fade-out", about = "tapers down smoothly in level" },
-  { id = "loop", about = "ends seamlessly to repeat without a click or jump" },
+  { id = "loop", about = "ends seamlessly to repeat without a click, level step or silent gap" },
 ]
 
 [[field]]
@@ -197,6 +197,22 @@ values = [
   { id = "rising", about = "moves upward in pitch" },
   { id = "falling", about = "drops downward in pitch" },
   { id = "arch", about = "undulates or rises to a peak and settles back down" },
+]
+
+[[field]]
+id = "variation"
+group = "shape"
+about = "How the sound behaves across repeated triggers or continuous motion; omit for standalone songs, stingers and static ambience."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["santa-boss-fights", "de-kat-windmill", "most-satisfying-animation"]
+values = [
+  { id = "single", about = "one fixed sound played the same way each time" },
+  { id = "varied", about = "slightly different takes alternated or shuffled so fast repeats stay natural" },
+  { id = "stepped", about = "consecutive triggers step up or down in pitch along the scale" },
+  { id = "coupled", about = "level, density or pitch follows continuous speed, angle or contact rate in the picture" },
 ]
 
 [[field]]
@@ -281,7 +297,7 @@ source = ["schema-music", "musicxml-key", "musicbench", "lyria-guide", "elevenla
 [[field]]
 id = "vocals"
 group = "music"
-about = "Presence of singing or wordless vocal texture inside a musical piece (none stands alone); put singer range and delivery (for example female alto, whispered) in sources and words.md, while speaking voices belong to cdsv and lyrics to cdst."
+about = "Presence of singing or wordless vocal texture inside a musical piece (none stands alone); put singer range, character and delivery (for example female alto, clean, talk-sung) in sources and words.md, while speaking voices belong to cdsv and lyrics to cdst."
 type = "choices"
 open = true
 identity = false
@@ -294,12 +310,29 @@ values = [
   { id = "choir", about = "layered ensemble or backing vocals" },
 ]
 
+[[field]]
+id = "arc"
+group = "music"
+about = "How arrangement energy and instrumentation change across sections; omit for flat ambient beds or single-state loops."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["lyria-guide", "elevenlabs-music", "one-shot", "santa-boss-fights"]
+values = [
+  { id = "steady", about = "even energy and arrangement throughout" },
+  { id = "build", about = "grows section by section in density and intensity toward a climax" },
+  { id = "verse-chorus", about = "contrasts sparser verses with fuller choruses, typically pivoting at a bridge before the largest final chorus" },
+  { id = "through-composed", about = "unfolds continuously with the story or picture without repeating chorus blocks" },
+  { id = "adaptive", about = "layered stems or sections that swell, hush or switch with live action" },
+]
+
 # --- acoustics ---
 
 [[field]]
 id = "space"
 group = "acoustics"
-about = "Acoustic environment and reverberation tail around the sound (including room reflections around speaking voices)."
+about = "Acoustic environment and reverberation tail around the sound (including room reflections around speaking voices); keep dry when a scene applies shared room reverb."
 type = "choice"
 open = true
 identity = false
@@ -316,7 +349,7 @@ values = [
 [[field]]
 id = "stereo-width"
 group = "acoustics"
-about = "Stereo spread across the left-right image."
+about = "Stereo spread across the left-right image; describe world-placed point sources as mono when positioned by a scene or mix, and diffuse beds or music as focused or wide."
 type = "choice"
 open = false
 identity = false
@@ -575,3 +608,27 @@ id = "audiogen"
 title = "Meta AudioCraft: AudioGen"
 url = "https://raw.githubusercontent.com/facebookresearch/audiocraft/main/docs/AUDIOGEN.md"
 about = "text-to-sound generation conditioning and duration"
+
+[[source]]
+id = "one-shot"
+title = "Imaginative Prompting: One Shot (craft/song.md, craft/music-to-picture.md)"
+url = "https://github.com/Imaginative-Prompting/one-shot"
+about = "song section arc, turning-point shifts, clean endings, and music-to-picture beat and onset craft"
+
+[[source]]
+id = "santa-boss-fights"
+title = "Imaginative Prompting: Santa Boss Fights (notes/AUDIO.md, src/audio/music.js, sfx.py)"
+url = "https://github.com/Imaginative-Prompting/santa-boss-fights"
+about = "adaptive music stems, chord-locked stingers, shuffled foley takes, dry mono emitters and small-speaker overtones"
+
+[[source]]
+id = "de-kat-windmill"
+title = "De Kat windmill by Imaginative Prompting (CC BY 4.0 records / MIT code)"
+url = "https://github.com/Imaginative-Prompting/de-kat-windmill"
+about = "speed-coupled beds paired with contact hits, mono spatialized emitters and interactive loudness targets"
+
+[[source]]
+id = "most-satisfying-animation"
+title = "Imaginative Prompting: The most satisfying animation (CC BY 4.0 notes & grades / MIT code)"
+url = "https://github.com/Imaginative-Prompting/most-satisfying-animation"
+about = "contact-coupled foley dynamics, bed-vs-transient separation, spectral bandwidth and timing failure modes"
