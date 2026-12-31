@@ -1,0 +1,11 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+contract = 1
+
+[sound]
+origin = "acoustic"
+density = "moderate"
+space = "dry"
+distance = "close"
+stereo-width = "mono"
+dynamics = "wide"
+groove = ["straight"]

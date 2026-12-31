@@ -2,7 +2,7 @@
 
 ## 1. Border
 
-`cdsz` describes everything heard except speaking voices: music (including sung or wordless vocals), speech beds, stingers, logos, sound effects, UI sounds, ambience and **voice room acoustics** (`space`, `distance`). Speaking voices belong to `cdsv`; lyrics and spoken words to `cdst`/`cdss`; screen/stage hit timing to `cdsm`/`cdsk`; engines and recordings to audio generators/sound generators; technical soundness (format, peaks, encoder loop gaps, clipping) and rights to quality tools and the order.
+`cdsz` describes everything heard except speaking voices: music (including sung or wordless vocals), speech beds, stingers, logos, sound effects, UI sounds, ambience and **voice room acoustics** (`space`, `distance`). Speaking voices belong to `cdsv`; lyrics and spoken words to `cdst`/`cdss`; screen/stage hit timing to `cdsm`/`cdsk`; engines and recordings to `cgsa`/`cgsz`; technical soundness (format, peaks, encoder loop gaps, clipping) and rights to `cgsq` and the order.
 
 ## 2. Where to start
 
@@ -33,12 +33,12 @@ Mixing entries (`from`) makes a new sound in `cdse`. **Can lie in between:** `du
 
 | Neighbour | Appears with `cdsz` in | Must agree | May contrast on purpose |
 |---|---|---|---|
-| `cdsv` (voices) | audio generators, film generators, keynote generators | `bed` leaves `500–2,000 Hz` open (`density = "sparse"`, `vocals = ["none"]`, lower `loudness`, `dynamics = "controlled"`); `space`, `distance` describe voice room | temperature or `space` (`dry` voice, `intimate` bed) |
-| `cdsm` (motion) | film generators, longform generators, keynote generators | `tempo`/`meter`/`groove`/`arc` with `cut-rhythm`, `audio-sync`; `attack`/`release` and `variation = "coupled"` with visual contact and speed | dry click on a fast light UI glide |
-| `cdsk` (keynotes) | keynote generators, the studio | `duration`, `kind = "stinger"`/`attack`/`release` with `turn-style`; `loudness`/`dynamics` with `intensity`; `space` with `speaker-place`/`framing` | dry `stinger` interrupting a warm talk |
-| `cdsb` (brand) | audio generators, film generators, keynote generators, longform generators, sound generators | `character` and `never` with brand `character` and `never` | playful `ui` cues in a serious brand |
-| `cdsu` (ui) | UI cues (demo generators, `cdsu`) | short `duration`, `immediate` `attack`, `variation`, shared `key`, tails clear of speech | `wood`/`paper` clicks in a minimal UI |
-| `cdst` & `cdss` | audio generators, film generators, keynote generators, longform generators | `arc` turn, `contour`, `release`, `character` with story turns; `vocals = ["none"]` unless lyrics live in `cdst` | dry cue under intense dialogue |
+| `cdsv` (voices) | `cgsa`, `cgsf`, `cgsk` | `bed` leaves `500–2,000 Hz` open (`density = "sparse"`, `vocals = ["none"]`, lower `loudness`, `dynamics = "controlled"`); `space`, `distance` describe voice room | temperature or `space` (`dry` voice, `intimate` bed) |
+| `cdsm` (motion) | `cgsf`, `cgsl`, `cgsk` | `tempo`/`meter`/`groove`/`arc` with `cut-rhythm`, `audio-sync`; `attack`/`release` and `variation = "coupled"` with visual contact and speed | dry click on a fast light UI glide |
+| `cdsk` (keynotes) | `cgsk`, `cst` | `duration`, `kind = "stinger"`/`attack`/`release` with `turn-style`; `loudness`/`dynamics` with `intensity`; `space` with `speaker-place`/`framing` | dry `stinger` interrupting a warm talk |
+| `cdsb` (brand) | `cgsa`, `cgsf`, `cgsk`, `cgsl`, `cgsz` | `character` and `never` with brand `character` and `never` | playful `ui` cues in a serious brand |
+| `cdsu` (ui) | UI cues (`cgsu`, `cdsu`) | short `duration`, `immediate` `attack`, `variation`, shared `key`, tails clear of speech | `wood`/`paper` clicks in a minimal UI |
+| `cdst` & `cdss` | `cgsa`, `cgsf`, `cgsk`, `cgsl` | `arc` turn, `contour`, `release`, `character` with story turns; `vocals = ["none"]` unless lyrics live in `cdst` | dry cue under intense dialogue |
 
 ## 7. Sample entry (invented, for illustration only)
 
@@ -90,4 +90,4 @@ note = "Listen to the muted felt-piano warmth and room size. Ignore the chord pr
 
 Adopts **EBU R 128 / Tech 3341 / Tech 3342 / ITU-R BS.1770**, **UCS**, **Google AudioSet**, **W3C MusicXML 4.0**, **Schema.org**, **W3C Web Audio API 1.1**, **AudioCommons**, **MTG-Jamendo / Song Describer / MusicBench / MusicCaps**, **Lyria / ElevenLabs / Stable Audio 3**, and **One Shot**; craft notes credit **Imaginative Prompting** ([One Shot](https://github.com/Imaginative-Prompting/one-shot), `claude-video-skills`, [Santa Boss Fights](https://github.com/Imaginative-Prompting/santa-boss-fights), [most-satisfying-animation](https://github.com/Imaginative-Prompting/most-satisfying-animation) CC BY 4.0, [De Kat windmill](https://github.com/Imaginative-Prompting/de-kat-windmill) CC BY 4.0).
 
-**Where it departs and why:** unifies music, effects and voice room acoustics; keeps five AudioCommons terms (`warm`, `bright`, `hard`, `rough`, `deep`), moves `reverberation` to `space`, drops `sharpness`/`booming`, adds `dark`, `soft`, `smooth`; uses `release = "loop"`, pitch `contour`, `variation`, `arc`; leaves singer delivery and sequences in `sources`/`words.md`, model syntax in model profiles, artist names banned, codec/peak checks in quality tools, UCS CatID codes out, rights per order.
+**Where it departs and why:** unifies music, effects and voice room acoustics; keeps five AudioCommons terms (`warm`, `bright`, `hard`, `rough`, `deep`), moves `reverberation` to `space`, drops `sharpness`/`booming`, adds `dark`, `soft`, `smooth`; uses `release = "loop"`, pitch `contour`, `variation`, `arc`; leaves singer delivery and sequences in `sources`/`words.md`, model syntax in `cai`, artist names banned, codec/peak checks in `cgsq`, UCS CatID codes out, rights per order.

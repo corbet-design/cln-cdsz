@@ -1,5 +1,6 @@
 version = 1
 
+# The repository holds tools only.
 [[annotations]]
 path = "**"
 SPDX-FileCopyrightText = "2026 Julian Y. Richard Corbet"
